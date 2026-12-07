@@ -1,4 +1,5 @@
 "use client";
+import { switchWorkspaceTheme } from "./workspace-theme";
 import Image from "next/image";
 import {
   useEffect,
@@ -154,32 +155,7 @@ export default function Dashboard() {
     return () => clearTimeout(timer);
   }, [message]);
   function changeTheme(next: string, event: React.MouseEvent) {
-    if (next === theme) return;
-    const root = document.documentElement;
-    const update = () => {
-      root.setAttribute("data-theme", next);
-      setTheme(next);
-      try {
-        localStorage.setItem("unichord.theme", next);
-      } catch {
-        setMessage("Theme changed for this visit.");
-      }
-    };
-    if (
-      document.startViewTransition &&
-      !matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      const rect = event.currentTarget.getBoundingClientRect();
-      root.style.setProperty(
-        "--origin",
-        rect.left +
-          rect.width / 2 +
-          "px " +
-          (rect.top + rect.height / 2) +
-          "px",
-      );
-      document.startViewTransition(update);
-    } else update();
+    switchWorkspaceTheme(next, event, setTheme, setMessage);
   }
   function go(target: Section, nextFilter: Filter = defaultFilter) {
     setOverlay(null);
@@ -387,6 +363,14 @@ export default function Dashboard() {
                   : active.description}
               </p>
             </div>
+            {detail && (
+              <a
+                className="primary"
+                href={"/school-admin?school=" + encodeURIComponent(detail.id)}
+              >
+                Open school workspace <ArrowRight size={15} />
+              </a>
+            )}
             {section === "schools" && !detail && (
               <button className="primary" onClick={() => setOverlay("add")}>
                 <Plus size={16} /> Add school

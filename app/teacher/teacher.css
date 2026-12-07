@@ -1,0 +1,281 @@
+.teacher-shell,
+.campus-shell.teacher-shell {
+  --indigo: #a34b28;
+  --faculty-tint: #f9e7db;
+  --faculty-ink: #88401f;
+}
+[data-theme="dark"] .teacher-shell,
+[data-theme="dark"] .campus-shell.teacher-shell {
+  --indigo: #f1ac80;
+  --faculty-tint: #432e26;
+  --faculty-ink: #f6b58b;
+}
+.campus-shell.teacher-shell .brand img {
+  filter: hue-rotate(136deg);
+}
+[data-theme="dark"] .teacher-shell .primary,
+[data-theme="dark"] .teacher-shell .rail a[aria-current="page"] {
+  color: #33190f;
+}
+.teacher-overview {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr 0.95fr;
+  gap: var(--gap);
+  padding-top: clamp(20px, 2.05vw, 38px);
+}
+.teacher-next,
+.teacher-availability-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 245px;
+}
+.teacher-next {
+  background: linear-gradient(125deg, #a35430, #843e23 68%, #70311e);
+  color: #fff;
+}
+.teacher-next > .row,
+.teacher-next-foot {
+  width: 100%;
+}
+.teacher-next .row > span {
+  font-weight: 550;
+}
+.teacher-medallion {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #ffffff21;
+}
+.teacher-next h2 {
+  margin: 16px 0 5px;
+  font-size: clamp(25px, 2.5vw, 39px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.teacher-next p,
+.teacher-next-foot small {
+  color: #fff2e9;
+}
+.teacher-next-foot,
+.teacher-week-foot,
+.teacher-week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.teacher-next-foot,
+.teacher-week-foot {
+  justify-content: space-between;
+}
+.teacher-next-foot {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.teacher-next .secondary {
+  background: #fff2e9;
+  color: #60311e;
+  border: 0;
+}
+.teacher-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+}
+.teacher-figures .metric {
+  gap: 12px;
+}
+.teacher-availability-summary .teacher-time {
+  font-size: clamp(23px, 2vw, 33px);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  margin: 22px 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+.teacher-day-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.teacher-day-dots span {
+  background: var(--faculty-tint);
+  color: var(--faculty-ink);
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 11px;
+}
+.teacher-availability-summary > a {
+  margin-top: auto;
+}
+.teacher-week {
+  grid-column: 1/-1;
+}
+.teacher-week h2 + small {
+  display: block;
+  margin-top: 4px;
+}
+.teacher-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.teacher-day {
+  min-width: 0;
+}
+.teacher-day + .teacher-day {
+  border-left: 1px solid var(--line);
+}
+.teacher-date {
+  background: var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 9px 10px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.teacher-date b {
+  height: 24px;
+  width: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.teacher-day[data-today] .teacher-date b {
+  color: var(--inverse);
+  background: var(--indigo);
+}
+.teacher-slots {
+  padding: 8px;
+  min-height: 115px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.teacher-slot {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  border-left: 3px solid var(--indigo);
+  background: var(--faculty-tint);
+  border-radius: 6px;
+  padding: 9px 8px;
+  color: var(--faculty-ink);
+  transition: background-color 0.16s;
+}
+.teacher-slot:hover {
+  background: color-mix(in srgb, var(--faculty-tint) 85%, var(--indigo));
+}
+.teacher-slot:focus-visible {
+  outline-offset: -2px;
+}
+.teacher-slot time,
+.teacher-slot small {
+  font-size: 11px;
+  color: inherit;
+}
+.teacher-slot strong {
+  font-size: 13px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.teacher-free {
+  display: block;
+  padding: 8px 0;
+}
+.teacher-week-foot {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.teacher-hours {
+  margin-top: 16px;
+}
+@media (max-width: 1100px) {
+  .teacher-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+  .teacher-availability-summary {
+    grid-column: 1/-1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .teacher-availability-summary .teacher-time,
+  .teacher-day-dots,
+  .teacher-availability-summary > a {
+    margin: 0;
+  }
+  .teacher-availability-summary > a {
+    margin-left: auto;
+  }
+}
+@media (max-width: 820px) {
+  .teacher-days {
+    grid-template-columns: 1fr;
+  }
+  .teacher-day {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+  }
+  .teacher-day + .teacher-day {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .teacher-date {
+    flex-direction: column;
+    justify-content: center;
+  }
+  .teacher-slots {
+    min-height: 0;
+  }
+  .teacher-slot {
+    grid-template-columns: minmax(75px, auto) 1fr;
+    align-items: center;
+  }
+  .teacher-slot small {
+    grid-column: 2;
+  }
+}
+@media (max-width: 575px) {
+  .teacher-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .teacher-next {
+    min-height: 205px;
+  }
+  .teacher-figures .metric {
+    min-height: 88px;
+  }
+  .teacher-availability-summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .teacher-day-dots {
+    grid-column: 1/-1;
+  }
+  .teacher-availability-summary > a {
+    margin: 0;
+    grid-column: 1/-1;
+  }
+  .teacher-week .table-head {
+    align-items: flex-start;
+  }
+  .teacher-week .teacher-week-nav {
+    gap: 3px;
+  }
+  .teacher-week-nav .secondary {
+    padding: 5px 10px;
+  }
+}

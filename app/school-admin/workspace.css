@@ -1,0 +1,232 @@
+.campus-shell {
+  --indigo: #08776c;
+  --faculty-tint: #daf2eb;
+  --faculty-ink: #075e56;
+}
+[data-theme="dark"] .campus-shell {
+  --indigo: #66d6bf;
+  --faculty-tint: #183d38;
+  --faculty-ink: #96ead8;
+}
+.campus-shell .brand img {
+  filter: hue-rotate(274deg);
+}
+.campus-school {
+  margin-right: auto;
+  margin-left: 18px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 0.95em;
+  font-weight: 520;
+}
+.campus-avatar {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 650;
+  font-size: 13px;
+  font-style: normal;
+  background: var(--faculty-tint);
+  color: var(--faculty-ink);
+}
+.campus-shell .metric-0 {
+  background:
+    radial-gradient(ellipse at top left, #368e85, transparent 62%),
+    linear-gradient(137deg, #117d72, #04685f 72%, #085e56);
+  box-shadow: 0 6px 13px -10px #075e56;
+}
+.campus-shell .primary,
+.campus-shell .rail a[aria-current="page"] {
+  background: var(--indigo);
+  color: white;
+}
+[data-theme="dark"] .campus-shell .primary,
+[data-theme="dark"] .campus-shell .rail a[aria-current="page"] {
+  color: #062c27;
+}
+.campus-shell .primary:hover {
+  filter: brightness(0.94);
+}
+.campus-shell .overview-grid > .directory {
+  padding: 0;
+}
+.campus-shell .mix {
+  margin-top: auto;
+}
+.campus-shell .mix .track {
+  margin: 14px 0;
+}
+.campus-chart-column {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+.campus-bar {
+  display: block;
+  width: 30%;
+  max-width: 15px;
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: bar-in 0.85s var(--ease) backwards;
+}
+.campus-bar.income {
+  background: var(--indigo);
+}
+.campus-bar.expense {
+  background: var(--solid);
+}
+.campus-chart-column .month {
+  left: 0;
+  right: 0;
+}
+.campus-slot {
+  text-align: left;
+  gap: 10px;
+}
+.campus-slot i {
+  height: 28px;
+  width: 3px;
+  background: var(--indigo);
+  border-radius: 4px;
+  flex: none;
+}
+.campus-slot small,
+.campus-table td small {
+  display: block;
+  color: var(--muted);
+}
+.campus-slot:hover,
+.campus-link:hover {
+  color: var(--indigo);
+}
+.campus-link {
+  font-weight: 550;
+  text-align: left;
+  text-underline-offset: 3px;
+}
+.campus-link:hover {
+  text-decoration: underline;
+}
+.campus-shell .rail {
+  min-height: 0;
+  gap: 8px;
+  max-height: calc(100svh - 30px);
+  overflow: auto;
+  scrollbar-width: none;
+}
+.campus-shell .rail-nav {
+  margin-bottom: 0;
+}
+.campus-shell .rail-group {
+  flex-shrink: 0;
+}
+.campus-chips,
+.campus-table .table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.campus-shell textarea {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 10px;
+  min-height: 86px;
+  font: inherit;
+  resize: vertical;
+}
+.campus-shell .field .choice {
+  white-space: normal;
+  text-align: left;
+}
+.campus-excerpt {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 28ch;
+}
+.campus-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.campus-numbers strong {
+  display: block;
+  font-size: clamp(21px, 2.1vw, 37px);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.campus-period {
+  display: flex;
+  justify-content: flex-end;
+}
+.campus-settings .row {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.campus-settings .row:last-child {
+  border: 0;
+}
+.campus-missing {
+  margin: 5vw;
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+.campus-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.campus-shell .status.paid,
+.campus-shell .status.passed {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.campus-shell .status.pending,
+.campus-shell .status.part-paid {
+  color: var(--amber);
+}
+@media (max-width: 720px) {
+  .campus-school {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-left: 8px;
+    padding-left: 8px;
+    max-width: 29vw;
+  }
+  .campus-shell .page-heading {
+    flex-wrap: wrap;
+  }
+  .campus-table .table-controls {
+    justify-content: flex-start;
+  }
+  .campus-shell .row-actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 575px) {
+  .campus-school {
+    font-size: 11px;
+  }
+  .campus-numbers {
+    grid-template-columns: 1fr;
+  }
+  .campus-numbers > .panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .campus-numbers strong {
+    font-size: 20px;
+  }
+  .campus-shell .summary .mix {
+    margin-top: 16px;
+  }
+}

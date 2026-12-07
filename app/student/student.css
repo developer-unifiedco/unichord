@@ -1,0 +1,227 @@
+.student-shell,
+.campus-shell.student-shell {
+  --indigo: #9b3466;
+  --faculty-tint: #f8e5ef;
+  --faculty-ink: #83234f;
+}
+[data-theme="dark"] .student-shell,
+[data-theme="dark"] .campus-shell.student-shell {
+  --indigo: #f2a4cb;
+  --faculty-tint: #432636;
+  --faculty-ink: #f4b6d5;
+}
+.campus-shell.student-shell .brand img {
+  filter: hue-rotate(82deg);
+}
+[data-theme="dark"] .student-shell .primary,
+[data-theme="dark"] .student-shell .rail a[aria-current="page"] {
+  color: #361429;
+}
+.student-overview {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.95fr;
+  gap: var(--gap);
+  padding-top: clamp(20px, 2.05vw, 38px);
+}
+.student-next,
+.student-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 240px;
+}
+.student-next {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 90% 0%, #a94776, transparent 70%),
+    linear-gradient(125deg, #8e335d, #722348);
+}
+.student-next > .row {
+  font-weight: 560;
+}
+.student-next h2 {
+  font-size: clamp(26px, 2.45vw, 39px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin-bottom: 7px;
+}
+.student-next p,
+.student-card-foot > span {
+  color: #ffedf6;
+}
+.student-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.student-card-foot .secondary {
+  color: #622041;
+  background: #fff0f7;
+  border: 0;
+}
+.student-summary {
+  gap: 14px;
+}
+.student-summary-main {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+}
+.student-summary-main p {
+  color: var(--sub);
+}
+.student-summary-main h3 {
+  font-size: clamp(20px, 1.65vw, 28px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.student-summary-main .status {
+  margin-top: 4px;
+}
+.student-summary > .text-button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.student-symbol {
+  display: inline-grid;
+  place-items: center;
+  color: var(--faculty-ink);
+  background: var(--faculty-tint);
+  width: 33px;
+  height: 33px;
+  border-radius: 11px;
+  flex: none;
+}
+.student-amount {
+  font-size: clamp(30px, 2.6vw, 43px);
+  line-height: 1.14;
+  font-weight: 570;
+  letter-spacing: -0.05em;
+}
+.student-agenda {
+  grid-column: span 2;
+}
+.student-agenda-row,
+.student-course {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.student-agenda-row:last-child,
+.student-course:last-child {
+  border-bottom: 0;
+}
+.student-agenda-row:hover strong,
+.student-course:hover strong {
+  color: var(--indigo);
+}
+.student-date {
+  display: grid;
+  text-align: center;
+  align-content: center;
+  flex: none;
+  min-width: 41px;
+  border-radius: 10px;
+  padding: 4px 7px;
+  background: var(--inset);
+  line-height: 1.2;
+}
+.student-date b {
+  font-size: 17px;
+}
+.student-agenda-row small,
+.student-course small {
+  display: block;
+}
+.student-agenda-row strong,
+.student-course strong {
+  font-size: 0.97em;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.student-agenda-time {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  color: var(--sub);
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.student-enrollments {
+  align-self: start;
+}
+.student-enrollments .table-head > span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.student-course > svg {
+  margin-left: auto;
+  flex: none;
+}
+.student-message {
+  margin-top: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.student-shell .results a span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.student-shell .results small {
+  max-width: 48ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 970px) {
+  .student-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+  .student-next {
+    grid-column: 1/-1;
+    min-height: 0;
+  }
+  .student-agenda {
+    grid-column: auto;
+  }
+}
+@media (max-width: 620px) {
+  .student-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .student-summary,
+  .student-next {
+    min-height: 0;
+  }
+  .student-next {
+    min-height: 200px;
+  }
+  .student-summary-main {
+    gap: 3px;
+  }
+  .student-shell .campus-numbers {
+    grid-template-columns: 1fr;
+  }
+}
+
+.student-shell .results a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 8px;
+  border-radius: 10px;
+  gap: 8px;
+}
+.student-shell .results a:hover {
+  background: var(--inset);
+}
+.student-shell .results a > svg {
+  margin-left: auto;
+  flex: none;
+}
